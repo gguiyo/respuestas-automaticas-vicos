@@ -1,0 +1,7 @@
+.git*
+.venv
+.env
+local.settings.json
+__pycache__
+pruebas
+config.ejemplo.env

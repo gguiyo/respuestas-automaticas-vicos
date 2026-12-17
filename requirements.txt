@@ -1,0 +1,5 @@
+azure-functions
+anthropic       # Claude por Microsoft Foundry (AnthropicFoundry) o API de Anthropic
+pydantic
+msal
+requests
