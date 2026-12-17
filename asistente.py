@@ -235,17 +235,41 @@ def decidir(c: Correo, cfg: Config, cliente=None) -> Decision:
     cliente = cliente or cliente_claude(cfg)
     correo = (f"De: {c.remitente_nombre} <{c.remitente}>\nPara: {', '.join(c.para)}\n"
               f"CC: {', '.join(c.copia)}\nAsunto: {c.asunto}\n\n{c.texto}")
-    r = cliente.messages.parse(
-        model=cfg.modelo,
-        max_tokens=4000,
-        output_config={"effort": "medium"},
-        system=instrucciones(),
-        messages=[{"role": "user", "content": correo}],
-        output_format=Decision,
-    )
+    try:
+        r = cliente.messages.parse(
+            model=cfg.modelo,
+            max_tokens=4000,
+            output_config={"effort": "medium"},
+            system=instrucciones(),
+            messages=[{"role": "user", "content": correo}],
+            output_format=Decision,
+        )
+    except Exception as e:  # p. ej. la versión alojada en Azure no admite salida estructurada
+        if getattr(e, "status_code", None) != 400:
+            raise
+        logging.warning("Salida estructurada no disponible (%s); se pide JSON en texto", e)
+        return decidir_json(correo, cfg, cliente)
     if r.stop_reason == "refusal" or r.parsed_output is None:
         return Decision(accion="no_responder", respuesta="", motivo="Claude no dio una decisión")
     return r.parsed_output
+
+
+def decidir_json(correo: str, cfg: Config, cliente) -> Decision:
+    esquema = json.dumps(Decision.model_json_schema(), ensure_ascii=False)
+    r = cliente.messages.create(
+        model=cfg.modelo,
+        max_tokens=4000,
+        system=instrucciones() + "\n\nResponde SOLO con un objeto JSON que cumpla este esquema, sin texto "
+                                 f"adicional ni bloques de código:\n{esquema}",
+        messages=[{"role": "user", "content": correo}],
+    )
+    texto = "".join(b.text for b in r.content if getattr(b, "type", "") == "text").strip()
+    if r.stop_reason == "refusal" or "{" not in texto:
+        return Decision(accion="no_responder", respuesta="", motivo="Claude no dio una decisión")
+    try:
+        return Decision.model_validate_json(texto[texto.index("{"):texto.rindex("}") + 1])
+    except Exception:
+        return Decision(accion="no_responder", respuesta="", motivo="Respuesta de Claude no válida")
 
 
 # --------------------------------------------------------------------------
