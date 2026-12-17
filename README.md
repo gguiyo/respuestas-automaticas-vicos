@@ -4,12 +4,13 @@ Contesta por Guillermo los correos de soporte que llegan a `gbermeo@vicos.com.ec
 Azure Function que revisa el buzón cada 2 minutos y usa Claude a través de Microsoft Foundry.
 
 Por cada correo nuevo de un colaborador de Vicos, Claude lo lee junto con [conocimiento.md](conocimiento.md)
-(lo que Guillermo sabe y cómo escribe) y decide una de estas tres cosas:
+(lo que Guillermo sabe y cómo escribe) y decide una de estas cuatro cosas:
 
 | Decisión | Qué hace |
 |---|---|
 | **Responder** | Es un caso que se resuelve por correo (ej. "no hay internet" → llamar a Netlife). Redacta la respuesta. |
 | **Derivar al portal** | Es un pedido a TI que no se resuelve por correo. Pide registrarlo en http://tickets.vicos.com.ec con los datos necesarios. |
+| **Requiere tu autorización** | Compras de equipos, accesos nuevos, etc. Deja un **borrador** con la categoría "Asistente: requiere tu autorización" y **nunca lo envía**, ni en modo activo. |
 | **No responder** | Jefes, proveedores, conversaciones, temas delicados o cualquier duda. Lo deja para Guillermo. |
 
 ## Modos (variable `MODO`)

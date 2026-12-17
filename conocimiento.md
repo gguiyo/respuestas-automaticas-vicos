@@ -29,8 +29,12 @@ Que indiquen el local y la dirección. Antes de llamar, que reinicien el router 
 ### Problemas con el sistema AS2 (ERP en la nube) o el POS
 Los problemas de AS2 los escalo yo al proveedor. Que registren el requerimiento en el portal eligiendo el tipo "Sistema AS2" o "POS de AS2", indicando la compañía (ALMANE o DIVALSO), el módulo, qué estaban haciendo y una captura del error.
 
+## Requieren mi autorización (el asistente deja un borrador, nunca lo envía)
+- Adquisición o compra de equipos (computadoras, impresoras, celulares, accesorios, repuestos), cotizaciones y reemplazos de equipos.
+- Pedidos de acceso nuevo a sistemas, cambios de permisos o creación de usuarios.
+
 ## Cuándo NO debe responder el asistente
 - Correos de la gerencia o de mis jefes, de proveedores o de personas fuera de Vicos.
 - Conversaciones, agradecimientos, respuestas a algo que yo pregunté, avisos informativos o correos donde solo estoy en copia.
-- Temas delicados: permisos, compras, presupuestos, quejas, temas personales o de recursos humanos.
+- Temas delicados: presupuestos, quejas, temas personales o de recursos humanos.
 - Cualquier cosa en la que no esté seguro de qué respondería yo.
